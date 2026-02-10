@@ -1,0 +1,171 @@
+*{
+    padding: 0px;
+    margin: 0px;
+}
+/* * {  outline: 1px solid red !important;} */
+html, body { overflow-x: hidden; }
+
+body{
+    background-color: black;
+}
+
+
+#logo{
+    /* background-color: black; */
+    /* background-color: rgba(0, 0, 0, 0.589); */
+    display: flex;
+    justify-content: center;
+    min-width: 300px;
+    /* backdrop-filter: blur(10px); */
+    /* box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.815); */
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+#heady{
+    /* text-align: center;
+    color: white;
+    padding-top: 10px;
+    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.589); */
+    background-color: rgba(0, 0, 0, 0.24); /* Semi-transparent Black */
+    border-bottom: 2px solid #00FF00; /* Neon Green Border */
+    padding: 5px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+    z-index: 1;
+    color: white;
+   
+}
+
+
+#futa{
+    background-color: black;
+    height: 200px;
+    text-align: center;
+    color: white;
+    width: 100%;
+    padding-top: 50px;
+    bottom: -0px;
+}
+
+
+#master{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100%;
+    /* background-image: linear-gradient(100deg,green,yellow,navy); */
+    margin-top: 150px;
+    margin-bottom: 0px;
+    /* background-color: transparent; */
+}
+
+.container{
+    width: 200px;
+    height: 380px;
+    transform-style: preserve-3d;
+    animation: animate 20s linear infinite;
+    
+}
+
+@keyframes animate {
+    0%{
+        transform: perspective(1000px) rotateY(0deg);
+    }
+    100%{
+        transform: perspective(1000px) rotateY(360deg);
+    }
+    
+}
+
+.container span{
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: center;
+    transform-style: preserve-3d;
+    transform: rotateY(calc(var(--i) * 45deg)) translateZ(400px);
+    
+}
+
+/* hizo ma box za kuzunguka */
+.container span .gibson{
+    height: 160px;
+    width: 180px;
+    background-color: rgba(0, 0, 0, 0.8); /* Semi-transparent Black */
+    border: 2px solid #00FF00; /* Neon Green Border */
+    color: #00FF00;
+    /* padding: 2rem; */
+    /* text-align: center; */
+    box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+    z-index: 1;
+    position: relative;
+    
+}
+
+.container span .gibson .loko{
+    margin-top: 10px;
+    margin-left: 10px;
+    border-radius: 10px;
+}
+.container span .gibson .moto{
+    color: green;
+    margin-left: 15px;
+    margin-top: 10px;
+    
+}
+
+
+
+#bout{
+    position: relative;
+    top: -350px;
+    left: 50px;
+    background-color: rgba(0, 0, 0, 0.473);
+    width: 340px;
+    padding: 30px;
+    color: white;
+    cursor:pointer;
+    backdrop-filter: blur(15px);
+    border-radius: 10px;
+    border: solid 1px white;
+    margin-bottom: 0px;
+    z-index: 1;
+
+    
+}
+#bout button{
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    margin-top: 10px;
+    width: 80px;
+    border-radius: 5px;
+    background-image: linear-gradient(10deg,hotpink,purple);
+    color: white;
+    font-weight: bold;
+    margin-left: 8px;
+    cursor: pointer;
+
+}
+#bout button:hover{
+    box-shadow: 5px 5px 20px black , -5px -5px 20px purple;
+    
+}
+
+#bout_long{
+    color: white;
+    width: 100%;
+    display: flex;
+    background-color: rgba(0, 0, 0, 0.767);
+    padding-top: 20px;
+    padding-bottom: 10px;
+    justify-content: center;
+}
+#bout_long div{
+    /* background-color: blue; */
+    width: 600px;
+    font-size: 18px;
+    text-align: center;
+}
+

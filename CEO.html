@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="GImages/icon_white.png" type="image/x-icon">
+    <title>Shakti | CEO </title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!--  -->
+     <style>
+        :root {
+            /* variable ya ku custom visibility na blur */
+            --matrix-visibility: 0.6; 
+            --matrix-blur: 0px; /* Set to 1px or 2px if you want it softer */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background: #000;
+            overflow-x: hidden;
+            color: #00FF00;
+        }
+
+        /* The background uses the variable above */
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(var(--matrix-blur));
+            opacity: var(--matrix-visibility);
+        }
+
+        /* NAVBAR STYLES */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #000; 
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #00FF00;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: #FFFFFF; 
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #00FF00;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            text-shadow: 0 0 10px #00FF00;
+        }
+
+        /* MOBILE MENU */
+        #menu-toggle { display: none; }
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #00FF00;
+            transition: 0.4s;
+        }
+
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #000;
+                flex-direction: column;
+                align-items: center;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease-in-out;
+            }
+            #menu-toggle:checked ~ .nav-links {
+                max-height: 400px;
+                border-bottom: 2px solid #00FF00;
+            }
+            .nav-links a { display: block; padding: 1.5rem; }
+
+            /* X Animation */
+            #menu-toggle:checked ~ .hamburger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            #menu-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
+            #menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+        }
+
+        .content-card {
+            background-color: rgba(0, 0, 0, 0.85);
+            border: 1px solid #00FF00;
+            color: #00FF00;
+            padding: 2rem;
+            max-width: 600px;
+            margin: 100px auto;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="matrix"></canvas>
+
+    <nav class="navbar">
+        <a href="#" class="logo">SHAKTI</a>
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Lab.html">Lab</a></li>
+            <li><a href="Courses.html">Courses</a></li>
+            <li><a href="Resources.html">Resources</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+
+
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const alphabet = "01";
+        const fontSize = 16;
+        const columns = Math.floor(canvas.width / fontSize);
+        const rainDrops = Array(columns).fill(1);
+
+        const draw = () => {
+            // Background fade
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.1)'; 
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                
+                // Color for the 0s and 1s
+                ctx.fillStyle = '#008F11'; // Classic Matrix Green
+                
+                // Head of the drop
+                if (Math.random() > 0.98) {
+                    ctx.fillStyle = '#00FF41'; // Brighter Green
+                }
+
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        setInterval(draw, 40);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+    <!--  -->
+
+
+    <div class="wrapper">
+        <header>
+            <h1>GIBSON O.W</h1>
+            <p class="tagline">Prowess-Python | Cybersecurity | Design </p>
+        </header>
+
+        <main class="content-container">
+            <div class="image-box">
+                <div class="placeholder" >
+                    <!-- <span>Profile Image</span> -->
+                     <img src="GImages/programmer_g.jpeg" alt="Gibson" width="100%" height="100%">
+                </div>
+            </div>
+
+            <div class="text-content">
+                <h2>The Builder's Journey</h2>
+                <p>Before sinking into the "rabbit hole" of professional cybersecurity and software development, my only aim was the code behind the games. I started in the world of <strong>C++</strong>, creating uncounted mods for <em>GTA San Andreas</em> and <em>GTA 3</em>.</p>
+                
+                <p>That initial spark evolved into a career as a <strong>prowess Python coder</strong> and cybersecurity specialist. I focus on building tools that bridge the gap between high-level security and cross-platform usability.</p>
+                
+                
+                <div class="highlights">
+                    <h3>Core Competencies</h3>
+                    <ul>
+                        <li><strong>Programming:</strong> Python, Godot, C++</li>
+                        <li><strong>Cross-Platform Development:</strong> Windows, Linux, Android, PSP</li>
+                        <li><strong>Security:</strong> Cybersecurity Personnel & Systems Hardening</li>
+                        <li><strong>Game Development:</strong> Modding (GTA III / SA) & Independent Titles</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 Gibson O.W | SHAKTI CEO </p>
+        </footer>
+    </div>
+
+  <script>
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+document.onkeydown = e => {
+    if (
+        e.keyCode === 123 || 
+        (e.ctrlKey && e.shiftKey && [73, 74, 67].includes(e.keyCode)) || 
+        (e.ctrlKey && e.keyCode === 85)
+    ) {
+        e.preventDefault();
+        return false;
+    }
+};
+     </script>
+</body>
+</html>
